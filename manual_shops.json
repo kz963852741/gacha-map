@@ -1,0 +1,40 @@
+{
+  "_説明": "ガシャポンどこ？に載っていない設置店を手で追加するリスト。在庫は出ない。approx=true は住所からの概算位置。kind は 専門店 / 量販店 / 飲食店 / ゲームセンター / キャラクターショップ のどれか。src は確認した情報源。",
+  "shops": [
+    {"name": "ガチャガチャの森 田村書店せんちゅうパル店", "area": "toyonaka", "kind": "専門店", "address": "大阪府豊中市新千里東町1-3 田村書店千里中央店4F", "lat": 34.8078, "lng": 135.4950, "approx": true, "hours": "10:00～21:00", "note": "2026年11月19日オープン（約488台）", "src": "https://www.value-press.com/pressrelease/384144"},
+    {"name": "GiGO新三国アルゴ7", "area": "toyonaka", "kind": "ゲームセンター", "address": "大阪府豊中市神州町1-15 アルゴセブンビル2F", "lat": 34.7393, "lng": 135.4790, "approx": true, "src": "https://www.capsulebase.jp/area/%E8%B1%8A%E4%B8%AD"},
+    {"name": "ダイエー曽根店", "area": "toyonaka", "kind": "量販店", "address": "大阪府豊中市曽根東町3-3-1", "lat": 34.770769, "lng": 135.468392, "src": "https://www.capsulebase.jp/area/%E8%B1%8A%E4%B8%AD"},
+    {"name": "ドン・キホーテ 豊中店", "area": "toyonaka", "kind": "量販店", "address": "大阪府豊中市勝部1-8-16", "lat": 34.7900, "lng": 135.4560, "approx": true, "src": "https://www.capsulebase.jp/area/%E8%B1%8A%E4%B8%AD"},
+    {"name": "スシロー豊南店", "area": "toyonaka", "kind": "飲食店", "address": "大阪府豊中市豊南町東4-1-37", "lat": 34.748623, "lng": 135.483261, "src": "https://www.capsulebase.jp/area/%E8%B1%8A%E4%B8%AD"},
+    {"name": "スシロー桜塚店", "area": "toyonaka", "kind": "飲食店", "address": "大阪府豊中市中桜塚2-10-10", "lat": 34.782172, "lng": 135.466806, "src": "https://www.capsulebase.jp/area/%E8%B1%8A%E4%B8%AD"},
+    {"name": "かっぱ寿司豊中庄内店", "area": "toyonaka", "kind": "飲食店", "address": "大阪府豊中市三和町2-2-3", "lat": 34.741875, "lng": 135.477263, "src": "https://www.capsulebase.jp/area/%E8%B1%8A%E4%B8%AD"},
+    {"name": "かっぱ寿司豊中上新田店", "area": "toyonaka", "kind": "飲食店", "address": "大阪府豊中市上新田4-5-5-2", "lat": 34.802656, "lng": 135.501571, "src": "https://www.capsulebase.jp/area/%E8%B1%8A%E4%B8%AD"},
+
+    {"name": "キデイランド ららぽーとEXPOCITY店", "area": "suita", "kind": "キャラクターショップ", "address": "大阪府吹田市千里万博公園2-1 ららぽーとEXPOCITY 3F", "lat": 34.8058, "lng": 135.5338, "approx": true, "src": "https://www.capsulebase.jp/area/%E5%90%B9%E7%94%B0"},
+    {"name": "イオン吹田店", "area": "suita", "kind": "量販店", "address": "大阪府吹田市朝日町2-101", "lat": 34.763043, "lng": 135.525419, "src": "https://www.capsulebase.jp/area/%E5%90%B9%E7%94%B0"},
+    {"name": "イオン北千里店", "area": "suita", "kind": "量販店", "address": "大阪府吹田市古江台4-2-50", "lat": 34.819762, "lng": 135.509433, "src": "https://www.capsulebase.jp/area/%E5%90%B9%E7%94%B0"},
+    {"name": "イズミヤ千里丘店", "area": "suita", "kind": "量販店", "address": "大阪府吹田市山田南1-1", "lat": 34.788484, "lng": 135.538611, "note": "専門店TOYS SPOT PALOは2025年7月で閉店。別館の手芸売場横にガチャコーナーあり", "src": "https://suita.goguynet.jp/2025/08/27/izumiya-3/"},
+    {"name": "ドン・キホーテ 江坂店", "area": "suita", "kind": "量販店", "address": "大阪府吹田市豊津町10-15", "lat": 34.7600, "lng": 135.4985, "approx": true, "src": "https://www.capsulebase.jp/area/%E6%B1%9F%E5%9D%82"},
+    {"name": "スシロー南吹田店", "area": "suita", "kind": "飲食店", "address": "大阪府吹田市穂波町21-19", "lat": 34.752938, "lng": 135.511198, "src": "https://www.capsulebase.jp/area/%E5%90%B9%E7%94%B0"},
+    {"name": "スシロー岸部店", "area": "suita", "kind": "飲食店", "address": "大阪府吹田市岸部中3-28-14", "lat": 34.780682, "lng": 135.535144, "src": "https://www.capsulebase.jp/area/%E5%90%B9%E7%94%B0"},
+    {"name": "はま寿司千里藤白台店", "area": "suita", "kind": "飲食店", "address": "大阪府吹田市藤白台5-7-70", "lat": 34.828463, "lng": 135.504265, "src": "https://www.capsulebase.jp/area/%E5%90%B9%E7%94%B0"},
+
+    {"name": "MEGAドン・キホーテ 箕面店", "area": "minoh", "kind": "量販店", "address": "大阪府箕面市牧落4-1-30", "lat": 34.8290, "lng": 135.4690, "approx": true, "src": "https://www.capsulebase.jp/area/%E7%AE%95%E9%9D%A2"},
+    {"name": "トライアルスーパーセンター箕面森町店", "area": "minoh", "kind": "量販店", "address": "大阪府箕面市森町北1-2-55", "lat": 34.893158, "lng": 135.457752, "src": "https://www.capsulebase.jp/area/%E7%AE%95%E9%9D%A2"},
+    {"name": "スシロー箕面石丸店", "area": "minoh", "kind": "飲食店", "address": "大阪府箕面市石丸1-4-14", "lat": 34.835205, "lng": 135.500901, "src": "https://www.capsulebase.jp/area/%E7%AE%95%E9%9D%A2"},
+    {"name": "かっぱ寿司箕面店", "area": "minoh", "kind": "飲食店", "address": "大阪府箕面市桜井3-8-9", "lat": 34.816063, "lng": 135.46423, "src": "https://www.capsulebase.jp/area/%E7%AE%95%E9%9D%A2"},
+
+    {"name": "ヨドバシカメラ マルチメディア梅田", "area": "umeda", "kind": "量販店", "address": "大阪府大阪市北区大深町1-1 5F", "lat": 34.703956, "lng": 135.495979, "hours": "9:30～22:00", "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "ドン・キホーテ 梅田本店", "area": "umeda", "kind": "量販店", "address": "大阪府大阪市北区小松原町4-16", "lat": 34.7036, "lng": 135.5012, "approx": true, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "エキドンキ エキマルシェ大阪店", "area": "umeda", "kind": "量販店", "address": "大阪府大阪市北区梅田3-1-1 エキマルシェ大阪", "lat": 34.7032, "lng": 135.4948, "approx": true, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "キデイランド 大阪梅田店", "area": "umeda", "kind": "キャラクターショップ", "address": "大阪府大阪市北区芝田1-1-3 阪急三番街", "lat": 34.706022, "lng": 135.498262, "note": "ミッフィースタイル大阪梅田店（同店内）にも設置", "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "ディズニーストア ルクア大阪店", "area": "umeda", "kind": "キャラクターショップ", "address": "大阪府大阪市北区梅田3-1-3 ルクアイーレ5F", "lat": 34.702734, "lng": 135.494966, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "ディズニーストア 梅田HEP FIVE店", "area": "umeda", "kind": "キャラクターショップ", "address": "大阪府大阪市北区角田町5-15 HEP FIVE 4F", "lat": 34.704064, "lng": 135.500435, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "ポケモンセンターオーサカ", "area": "umeda", "kind": "キャラクターショップ", "address": "大阪府大阪市北区梅田3-1-1 大丸梅田店13F", "lat": 34.70185, "lng": 135.49656, "approx": true, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "トミプラショップ大阪店", "area": "umeda", "kind": "キャラクターショップ", "address": "大阪府大阪市北区梅田3-1-1 大丸梅田店13F", "lat": 34.701789, "lng": 135.496576, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "GiGO KITTE大阪", "area": "umeda", "kind": "ゲームセンター", "address": "大阪府大阪市北区梅田3-2-2 KITTE大阪6F", "lat": 34.700523, "lng": 135.494797, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "CAPCOM CONNECT SPACE KITTE大阪", "area": "umeda", "kind": "キャラクターショップ", "address": "大阪府大阪市北区梅田3-2-2 KITTE大阪3F", "lat": 34.7006, "lng": 135.4949, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "GiGO東梅田", "area": "umeda", "kind": "ゲームセンター", "address": "大阪府大阪市北区堂山町9-28", "lat": 34.703194, "lng": 135.50415, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "GiGO大阪第4ビル", "area": "umeda", "kind": "ゲームセンター", "address": "大阪府大阪市北区梅田1-11-4 大阪駅前第4ビルB1F", "lat": 34.699879, "lng": 135.498857, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"}
+  ]
+}

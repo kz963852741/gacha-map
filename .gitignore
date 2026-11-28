@@ -1,0 +1,6 @@
+logs/
+snapshots/
+__pycache__/
+_site/
+update.ps1
+CLAUDE.md

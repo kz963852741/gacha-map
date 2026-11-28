@@ -1,0 +1,672 @@
+<title>北摂＆梅田ガチャマップ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Sora:wght@500;700&display=swap">
+<style>
+/* Layout: 上に検索バー、下は「地図＋店舗パネル」の2カラム（スマホは縦積み）。カプセルの上下色を店舗マーカーに使う */
+:root {
+  --bg: #f4f5f8; --surface: #ffffff; --surface-2: #eceef3; --line: #d9dde6;
+  --fg: #1b1f29; --muted: #5d6576; --faint: #8b93a3;
+  --accent: #e0592a; --accent-soft: #fbe3d8;
+  --ok: #1f8a58; --few: #b9770e;
+  --a-toyonaka: #2f7fc4; --a-suita: #2e9a5a; --a-minoh: #c08a12; --a-umeda: #cf3f74;
+  --map-bg: #e9ecf2; --map-land: #f7f8fb; --rail: #9aa3b5; --rail-label: #6a7385;
+  --font-ui: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  --font-num: "Sora", "Zen Kaku Gothic New", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151c; --surface: #191d26; --surface-2: #222733; --line: #2e3442;
+  --fg: #e8ebf1; --muted: #a2aabb; --faint: #6f7889;
+  --accent: #ff8552; --accent-soft: #3a2419;
+  --ok: #4cc58a; --few: #f0b44c;
+  --a-toyonaka: #5aa9e6; --a-suita: #62c98a; --a-minoh: #e8bd4f; --a-umeda: #f2789f;
+  --map-bg: #161a22; --map-land: #1c212b; --rail: #4a5263; --rail-label: #8790a3;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12151c; --surface: #191d26; --surface-2: #222733; --line: #2e3442;
+  --fg: #e8ebf1; --muted: #a2aabb; --faint: #6f7889;
+  --accent: #ff8552; --accent-soft: #3a2419;
+  --ok: #4cc58a; --few: #f0b44c;
+  --a-toyonaka: #5aa9e6; --a-suita: #62c98a; --a-minoh: #e8bd4f; --a-umeda: #f2789f;
+  --map-bg: #161a22; --map-land: #1c212b; --rail: #4a5263; --rail-label: #8790a3;
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-ui); font-size: 14px; line-height: 1.6; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; display: flex; flex-direction: column; gap: 14px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+h1 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: .02em; text-wrap: balance; display: flex; align-items: center; gap: 10px; }
+.capsule-logo { width: 22px; height: 22px; flex: none; }
+.updated { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+
+.controls { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.searchrow { display: flex; gap: 8px; align-items: center; }
+.search { flex: 1; min-width: 0; position: relative; }
+.search input { width: 100%; padding: 10px 36px 10px 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: 1rem; }
+.search input:focus { border-color: var(--accent); outline: none; }
+.search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--faint); }
+.search .clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--faint); width: 28px; height: 28px; border-radius: 50%; font-size: 1.1rem; line-height: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips .lbl { color: var(--faint); font-size: .78rem; letter-spacing: .06em; margin-right: 2px; }
+.chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 3px 11px; font-size: .85rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.chip:hover { border-color: var(--faint); color: var(--fg); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+.hint { color: var(--muted); font-size: .82rem; }
+.hint b { color: var(--fg); }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tab { border: 0; background: transparent; padding: 8px 14px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; font-weight: 500; }
+.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.tab .n { font-family: var(--font-num); font-size: .78rem; color: var(--faint); margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+.view-map { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 860px) { .view-map { grid-template-columns: minmax(0, 1fr); } }
+
+.mapbox { position: relative; background: var(--map-bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; height: min(72vh, 640px); min-height: 360px; touch-action: none; }
+@media (max-width: 860px) { .mapbox { height: 58vh; } }
+.mapbox svg.map { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+.mapbox svg.map.dragging { cursor: grabbing; }
+.mapctl { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.mapctl button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-size: 1.05rem; line-height: 1; box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+.mapjump { position: absolute; left: 10px; top: 10px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 64px); }
+.mapjump button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 10px; font-size: .8rem; box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+.mapnote { position: absolute; left: 10px; bottom: 8px; font-size: .72rem; color: var(--faint); background: color-mix(in srgb, var(--map-bg) 80%, transparent); padding: 1px 6px; border-radius: 4px; }
+
+.rail { fill: none; stroke: var(--rail); stroke-linecap: round; stroke-linejoin: round; }
+.rail.mono { stroke-dasharray: 6 4; }
+.st { fill: var(--map-land); stroke: var(--rail); }
+.stlabel { fill: var(--rail-label); font-family: var(--font-ui); paint-order: stroke; stroke: var(--map-bg); stroke-linejoin: round; }
+.citylabel { fill: var(--faint); font-family: var(--font-ui); font-weight: 700; letter-spacing: .3em; opacity: .55; }
+.linelabel { fill: var(--rail-label); font-family: var(--font-ui); opacity: .8; }
+.mk { cursor: pointer; }
+.mk .ring { fill: var(--surface); }
+.mk.dim { opacity: .28; }
+.mk.sel .ring { stroke: var(--fg); }
+.mk text { font-family: var(--font-num); font-weight: 700; fill: var(--fg); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mk .badge { fill: var(--accent); }
+.mk .badgetxt { fill: #fff; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-width: 0; max-height: min(72vh, 640px); }
+@media (max-width: 860px) { .panel { max-height: none; } }
+.panel-head { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.panel-head h2 { margin: 0; font-size: 1.05rem; text-wrap: balance; }
+.panel-body { overflow-y: auto; min-height: 0; }
+.back { align-self: flex-start; border: 0; background: transparent; color: var(--muted); padding: 0; font-size: .85rem; }
+.back:hover { color: var(--fg); }
+
+.shoplist { list-style: none; margin: 0; padding: 4px 0; }
+.shoprow { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 14px; border: 0; background: transparent; width: 100%; text-align: left; }
+.shoprow:hover, .shoprow.hl { background: var(--surface-2); }
+.shoprow .nm { font-weight: 500; overflow-wrap: anywhere; }
+.shoprow .sub { color: var(--muted); font-size: .78rem; }
+.shoprow .cnt { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: .85rem; color: var(--muted); text-align: right; white-space: nowrap; }
+.shoprow .cnt b { color: var(--accent); font-size: 1rem; }
+.shoprow.none { opacity: .45; }
+.capsule { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(var(--c) 0 50%, var(--surface-2) 50% 100%); border: 1.5px solid var(--c); }
+
+.meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; font-size: .84rem; color: var(--muted); }
+.meta dt { color: var(--faint); }
+.meta dd { margin: 0; overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .84rem; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tools select { border: 1px solid var(--line); background: var(--surface-2); border-radius: 6px; padding: 2px 6px; font-size: .82rem; }
+
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 9px 14px; border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; }
+.item .nm { overflow-wrap: anywhere; }
+.item .nm a { color: inherit; text-decoration: none; }
+.item .nm a:hover { text-decoration: underline; }
+.item .price { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.item .price small { font-family: var(--font-ui); font-weight: 400; font-size: .75rem; margin-left: 1px; }
+.item .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font-size: .76rem; color: var(--muted); }
+.pill { border-radius: 4px; padding: 0 6px; font-size: .74rem; border: 1px solid currentColor; line-height: 1.5; white-space: nowrap; }
+.pill.ok { color: var(--ok); }
+.pill.few { color: var(--few); }
+.pill.new { color: var(--accent); background: var(--accent-soft); border-color: transparent; font-weight: 700; }
+.pill.cat { color: var(--faint); }
+mark { background: var(--accent-soft); color: inherit; border-radius: 2px; padding: 0 1px; }
+.empty { padding: 28px 16px; color: var(--muted); text-align: center; }
+
+.view-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.listhead { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.listhead p { margin: 0; color: var(--muted); font-size: .85rem; }
+.shopchips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; }
+.shopchip { border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 1px 9px 1px 6px; font-size: .78rem; display: inline-flex; gap: 5px; align-items: center; }
+.shopchip:hover { border-color: var(--faint); }
+.shopchip .capsule { width: 10px; height: 10px; }
+.shopchip .s { font-size: .72rem; }
+.shopchip .s.ok { color: var(--ok); } .shopchip .s.few { color: var(--few); }
+.group-h { padding: 10px 14px 6px; font-size: .8rem; letter-spacing: .08em; color: var(--faint); background: var(--surface-2); border-top: 1px solid var(--line); position: sticky; top: 0; }
+.group-h:first-child { border-top: 0; }
+.more { display: block; margin: 10px auto 14px; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 16px; color: var(--muted); }
+
+.chip.toggle[aria-pressed="false"] { text-decoration: line-through; opacity: .6; }
+.chip.toggle[aria-pressed="true"] { background: var(--surface-2); color: var(--fg); border-color: var(--faint); }
+.chip.only[aria-pressed="true"] { background: var(--accent-soft); color: var(--fg); border-color: var(--accent); }
+.capsule.hollow { background: var(--surface); border-style: dashed; }
+.noinv { margin: 12px 14px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .86rem; }
+@media (max-width: 600px) {
+  .wrap { padding-block: 12px 32px; gap: 10px; }
+  h1 { font-size: 1.25rem; }
+  .controls { padding: 10px; gap: 8px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -10px; padding-inline: 10px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { white-space: nowrap; flex: none; }
+  .chips .lbl { flex: none; white-space: nowrap; }
+  .mapbox { height: 52vh; min-height: 300px; }
+  .mapnote { display: none; }
+  .shoprow, .item { padding-inline: 12px; }
+}
+footer { color: var(--faint); font-size: .78rem; display: flex; flex-direction: column; gap: 4px; }
+footer p { margin: 0; max-width: 80ch; }
+.loading { padding: 40px; text-align: center; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { .mk { transition: opacity .15s; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1><svg class="capsule-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><path d="M1.5 12a10.5 10.5 0 0 1 21 0z" fill="var(--accent)"/><line x1="1.5" y1="12" x2="22.5" y2="12" stroke="var(--accent)" stroke-width="2"/></svg>北摂＆梅田ガチャマップ</h1>
+    <div class="updated" id="updated">データ読み込み中…</div>
+  </header>
+
+  <section class="controls" aria-label="絞り込み">
+    <div class="searchrow">
+      <label class="search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="キャラ・作品名で検索（例：ディズニー、鬼滅、ちいかわ）" autocomplete="off" aria-label="キーワード">
+        <button class="clear" id="qclear" type="button" aria-label="検索語を消す" hidden>×</button>
+      </label>
+    </div>
+    <div class="chips" id="suggest"><span class="lbl">よく探す</span></div>
+    <div class="chips" id="areas"><span class="lbl">エリア</span></div>
+    <div class="chips" id="kinds"><span class="lbl">店の種類</span></div>
+    <div class="hint" id="hint"></div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="表示切替">
+    <button class="tab" role="tab" id="tab-map" data-view="map" aria-selected="true">地図から選ぶ<span class="n" id="n-map"></span></button>
+    <button class="tab" role="tab" id="tab-items" data-view="items" aria-selected="false">商品で探す<span class="n" id="n-items"></span></button>
+    <button class="tab" role="tab" id="tab-upcoming" data-view="upcoming" aria-selected="false">発売予定<span class="n" id="n-upcoming"></span></button>
+  </nav>
+
+  <main id="main"><div class="loading">データを読み込んでいます…</div></main>
+
+  <footer>
+    <p>点線の丸で示した店は、ガシャポンどこ？に載っていない設置店です（Capsule Baseや地域ニュースで確認）。これらの店は在庫が分かりません。「在庫が見られる店だけ」を押すと非表示になります。</p>
+    <p>在庫はバンダイ「ガシャポンどこ？」に各店が登録しているバンダイ商品だけです（○=11個以上、△=残りわずか）。タカラトミーアーツなど他メーカーの商品も店頭にはありますが、ここには出ません。実際の在庫と違うことがあります。</p>
+    <p>発売予定はメーカーの公式スケジュールです。店頭に並ぶ時期は店ごとに前後します。地図は位置関係をつかむための略図です。正確な場所は各店の「Googleマップで開く」から確認してください。</p>
+    <p id="sources"></p>
+  </footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+const AREA_COLOR = { toyonaka: 'var(--a-toyonaka)', suita: 'var(--a-suita)', minoh: 'var(--a-minoh)', umeda: 'var(--a-umeda)' };
+const SUGGEST = ['ディズニー', '鬼滅', 'ちいかわ', 'サンリオ', 'ポケモン', 'ガンダム', 'ワンピース', 'ミニチュア'];
+// 検索の関連語（入力語 → 追加で当てる語）
+const SYN = {
+  'ディズニー': ['ディズニー', 'ピクサー', 'ミッキー', 'ミニー', 'スティッチ', 'プーさん', 'ズートピア', 'トイ・ストーリー', 'アナと雪', 'ドナルド', 'マーベル'],
+  'ポケモン': ['ポケモン', 'ポケットモンスター', 'ピカチュウ', 'ポケピース'],
+  '鬼滅': ['鬼滅'],
+  'サンリオ': ['サンリオ', 'ハローキティ', 'シナモロール', 'クロミ', 'マイメロディ', 'ポムポムプリン', 'ポチャッコ'],
+  'ガンダム': ['ガンダム', 'ザク'],
+  'ワンピース': ['ワンピース', 'ONE PIECE'],
+};
+
+const KINDS = ['専門店', '量販店', 'キャラクターショップ', 'ゲームセンター', '飲食店'];
+const state = { view: 'map', q: '', area: 'all', shop: null, cluster: null, sort: 'new', stock: 'all', limit: 120, kinds: new Set(KINDS), invOnly: false };
+let D = null, SHOPS = [], PRODUCTS = {}, NEWKEYS = {}, CUR_YM = '';
+
+// ---------- 文字の正規化（全角半角・ひらがなカタカナ・大小文字の差をなくす） ----------
+const norm = s => (s || '').normalize('NFKC').toLowerCase()
+  .replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60))
+  .replace(/[\s・･"“”'’「」『』【】\-ー～〜]/g, '');
+function terms(q) {
+  const raw = q.trim();
+  if (!raw) return [];
+  const words = raw.split(/[\s　]+/).filter(Boolean);
+  return words.map(w => {
+    const nw = norm(w);
+    for (const [k, list] of Object.entries(SYN)) if (norm(k) === nw || norm(k).startsWith(nw) && nw.length >= 2) return list.map(norm);
+    return [nw];
+  });
+}
+function matches(name, T) { if (!T.length) return true; const n = norm(name); return T.every(alts => alts.some(a => n.includes(a))); }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function hilite(name, q) {
+  const words = q.trim().split(/[\s　]+/).filter(Boolean);
+  let out = esc(name);
+  const ws = new Set();
+  for (const w of words) ws.add(w);
+  for (const w of words) {
+    const nw = norm(w);
+    for (const [k, list] of Object.entries(SYN)) if (norm(k) === nw) list.forEach(x => ws.add(x));
+  }
+  for (const w of [...ws].sort((a, b) => b.length - a.length)) {
+    const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    out = out.replace(re, m => `<mark>${m}</mark>`);
+  }
+  return out;
+}
+const yen = p => p == null ? '' : `${p.toLocaleString('ja-JP')}<small>円</small>`;
+const gmap = s => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' ' + s.address)}`;
+
+// ---------- 地図の略図データ（駅のおおよその位置） ----------
+const LINES = [
+  { name: '御堂筋線・北大阪急行', w: 3.2, st: [['箕面萱野',34.8358,135.4932,1],['箕面船場阪大前',34.8237,135.4958],['千里中央',34.8076,135.4955,1],['桃山台',34.7911,135.4958],['緑地公園',34.7759,135.4956],['江坂',34.7578,135.4971,1],['東三国',34.7402,135.4990],['新大阪',34.7334,135.5002,1],['西中島南方',34.7254,135.4987],['中津',34.7096,135.4972],['梅田',34.7027,135.4988,1]] },
+  { name: '阪急宝塚線', w: 2.6, st: [['大阪梅田',34.7053,135.4982],['中津',34.7098,135.4932],['十三',34.7203,135.4826,1],['三国',34.7383,135.4767],['庄内',34.7535,135.4769],['服部天神',34.7660,135.4769],['曽根',34.7744,135.4697],['岡町',34.7830,135.4662],['豊中',34.7881,135.4628,1],['蛍池',34.7953,135.4495],['石橋阪大前',34.8073,135.4451,1],['池田',34.8215,135.4285]] },
+  { name: '阪急箕面線', w: 2.2, st: [['石橋阪大前',34.8073,135.4451],['桜井',34.8166,135.4555],['牧落',34.8270,135.4623],['箕面',34.8357,135.4687,1]] },
+  { name: '阪急千里線', w: 2.6, st: [['天神橋筋六丁目',34.7106,135.5113],['柴島',34.7272,135.5193],['淡路',34.7380,135.5170],['下新庄',34.7487,135.5236],['吹田',34.7604,135.5182,1],['豊津',34.7673,135.5059],['関大前',34.7747,135.5064],['千里山',34.7860,135.5109],['南千里',34.7990,135.5137,1],['山田',34.8085,135.5196],['北千里',34.8244,135.5149,1]] },
+  { name: '大阪モノレール', w: 2.4, mono: true, st: [['大阪空港',34.7914,135.4414],['蛍池',34.7955,135.4490],['柴原阪大前',34.8031,135.4642],['少路',34.8040,135.4776],['千里中央',34.8076,135.4955],['山田',34.8085,135.5196],['万博記念公園',34.8070,135.5333,1]] },
+  { name: 'JR京都線', w: 2.6, st: [['大阪',34.7025,135.4959,1],['新大阪',34.7334,135.5002],['東淀川',34.7396,135.5047],['吹田',34.7624,135.5233],['岸辺',34.7705,135.5357]] },
+];
+const CITIES = [['豊 中 市',34.772,135.462],['吹 田 市',34.785,135.528],['箕 面 市',34.845,135.475],['大阪市北区',34.712,135.512]];
+const LAT0 = 34.86, LNG0 = 135.42, KX = 91450, KY = 111000;
+const px = lng => (lng - LNG0) * KX, py = lat => (LAT0 - lat) * KY;
+
+// ---------- 起動 ----------
+fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(e => {
+  document.getElementById('main').innerHTML = `<div class="loading">データを読み込めませんでした（${esc(e.message)}）。ページを再読み込みしてください。</div>`;
+});
+
+function init(data) {
+  D = data; SHOPS = data.shops; PRODUCTS = data.products; NEWKEYS = data.firstSeen || {};
+  CUR_YM = data.generated.slice(0, 7).replace('-', '');
+  document.getElementById('updated').textContent = `在庫データ ${data.generated} 時点`;
+  document.getElementById('sources').innerHTML = `出典：<a href="https://gashapon.jp/shop/gplus.php" target="_blank" rel="noopener">ガシャポンどこ？</a>、<a href="https://gashapon.jp/schedule/" target="_blank" rel="noopener">ガシャポン 発売スケジュール</a>、<a href="https://www.takaratomy-arts.co.jp/items/gacha/calendar/" target="_blank" rel="noopener">タカラトミーアーツ ガチャ発売カレンダー</a>、<a href="https://www.capsulebase.jp/" target="_blank" rel="noopener">Capsule Base</a>`;
+  const sg = document.getElementById('suggest');
+  SUGGEST.forEach(w => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = w; b.onclick = () => setQ(state.q.trim() === w ? '' : w); sg.appendChild(b); });
+  const ar = document.getElementById('areas');
+  [{ id: 'all', label: 'すべて' }, ...data.areas].forEach(a => {
+    const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.area = a.id;
+    const n = a.id === 'all' ? SHOPS.length : SHOPS.filter(s => s.area === a.id).length;
+    b.innerHTML = (a.id !== 'all' ? `<span class="dot" style="background:${AREA_COLOR[a.id]}"></span>` : '') + `${esc(a.label)} <span style="opacity:.6">${n}</span>`;
+    b.onclick = () => { state.area = a.id; state.shop = null; state.cluster = null; render(); if (state.view === 'map') fitArea(); };
+    ar.appendChild(b);
+  });
+  const kd = document.getElementById('kinds');
+  try { const sv = JSON.parse(localStorage.getItem('gacha-filter') || 'null'); if (sv) { state.kinds = new Set(sv.kinds.filter(k => KINDS.includes(k))); state.invOnly = !!sv.invOnly; } } catch (e) {}
+  KINDS.forEach(k => {
+    const n = SHOPS.filter(s => s.kind === k).length; if (!n) return;
+    const b = document.createElement('button'); b.className = 'chip toggle'; b.type = 'button'; b.dataset.kind = k;
+    b.innerHTML = `${esc(k)} <span style="opacity:.6">${n}</span>`;
+    b.onclick = () => { state.kinds.has(k) ? state.kinds.delete(k) : state.kinds.add(k); state.cluster = null; render(); };
+    kd.appendChild(b);
+  });
+  const inv = document.createElement('button'); inv.className = 'chip only'; inv.type = 'button'; inv.id = 'invonly';
+  const nInv = SHOPS.filter(s => s.source !== 'manual').length;
+  inv.innerHTML = `在庫が見られる店だけ <span style="opacity:.6">${nInv}</span>`;
+  inv.title = 'ガシャポンどこ？に在庫を載せている店だけにします';
+  inv.onclick = () => { state.invOnly = !state.invOnly; state.cluster = null; render(); };
+  kd.appendChild(inv);
+  const q = document.getElementById('q');
+  let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => setQ(q.value, true), 150); });
+  document.getElementById('qclear').onclick = () => { setQ(''); q.focus(); };
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => go(b.dataset.view));
+  window.addEventListener('hashchange', fromHash);
+  try { const saved = localStorage.getItem('gacha-area'); if (saved && (saved === 'all' || data.areas.some(a => a.id === saved))) state.area = saved; } catch (e) {}
+  fromHash(true);
+}
+function fromHash(first) {
+  const h = location.hash.replace('#', '');
+  const v = ['map', 'items', 'upcoming'].includes(h) ? h : (h.startsWith('shop-') ? 'map' : 'map');
+  if (h.startsWith('shop-')) { const s = SHOPS.find(x => x.id === h.slice(5)); if (s) state.shop = s.id; }
+  state.view = v; render(); if (first === true || state.view === 'map') fitArea(true);
+}
+function go(v) { state.view = v; const h = v === 'map' && state.shop ? 'shop-' + state.shop : v; if (location.hash !== '#' + h) history.replaceState(null, '', '#' + h); render(); if (v === 'map') fitArea(true); }
+function setQ(v, fromInput) {
+  state.q = v; state.limit = 120;
+  const q = document.getElementById('q'); if (!fromInput) q.value = v;
+  document.getElementById('qclear').hidden = !v;
+  render();
+}
+
+// ---------- 集計 ----------
+function shopsInArea() { return SHOPS.filter(s => (state.area === 'all' || s.area === state.area) && state.kinds.has(s.kind) && !(state.invOnly && s.source === 'manual')); }
+function isNew(shopId, jan) { const d = NEWKEYS[shopId + ':' + jan]; if (!d) return false; return (new Date(D.generated.slice(0, 10)) - new Date(d)) / 864e5 <= 7; }
+function isThisMonth(jan) { const p = PRODUCTS[jan]; return p && p.month >= CUR_YM; }
+function hitCount(s, T) { if (!T.length) return s.items.length; let n = 0; for (const [j] of s.items) if (matches(PRODUCTS[j]?.name, T)) n++; return n; }
+
+// ---------- 描画 ----------
+function render() {
+  try { localStorage.setItem('gacha-area', state.area); localStorage.setItem('gacha-filter', JSON.stringify({ kinds: [...state.kinds], invOnly: state.invOnly })); } catch (e) {}
+  document.querySelectorAll('#kinds .chip.toggle').forEach(b => b.setAttribute('aria-pressed', String(state.kinds.has(b.dataset.kind))));
+  document.getElementById('invonly').setAttribute('aria-pressed', String(state.invOnly));
+  if (state.shop && !shopsInArea().some(s => s.id === state.shop)) state.shop = null;
+  document.querySelectorAll('#areas .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.area === state.area)));
+  document.querySelectorAll('#suggest .chip').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === state.q.trim())));
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
+  const T = terms(state.q);
+  const area = shopsInArea();
+  const hitShops = area.filter(s => hitCount(s, T) > 0);
+  const prodHits = productHits(T);
+  const up = upcomingHits(T);
+  document.getElementById('n-map').textContent = T.length ? `${hitShops.length}/${area.length}店` : `${area.length}店`;
+  document.getElementById('n-items').textContent = `${prodHits.length}`;
+  document.getElementById('n-upcoming').textContent = `${up.length}`;
+  const hint = document.getElementById('hint');
+  if (T.length) {
+    const syn = T.some(a => a.length > 1) ? '（関連する名前も含めています）' : '';
+    hint.innerHTML = `「<b>${esc(state.q.trim())}</b>」は <b>${hitShops.length}</b> 店で在庫あり・商品 <b>${prodHits.length}</b> 種、発売予定 <b>${up.length}</b> 件${syn}`;
+  } else hint.textContent = '店舗を地図かリストから選ぶと、その店の在庫一覧が出ます。キーワードを入れると、その商品がある店だけが地図に残ります。';
+
+  const main = document.getElementById('main');
+  if (state.view === 'map') renderMapView(main, T, area);
+  else if (state.view === 'items') renderItemsView(main, T, prodHits);
+  else renderUpcomingView(main, T, up);
+}
+
+// ---- 地図ビュー ----
+let VB = null, svgEl = null;
+function renderMapView(main, T, area) {
+  if (!main.querySelector('.view-map')) {
+    main.innerHTML = `<div class="view-map">
+      <div class="mapbox" id="mapbox">
+        <svg class="map" id="map" role="img" aria-label="店舗の地図"></svg>
+        <div class="mapjump" id="mapjump"></div>
+        <div class="mapctl"><button type="button" id="zin" aria-label="拡大">＋</button><button type="button" id="zout" aria-label="縮小">－</button></div>
+        <div class="mapnote">略図・ドラッグで移動／ホイール・ピンチで拡大</div>
+      </div>
+      <section class="panel" id="panel" aria-live="polite"></section>
+    </div>`;
+    svgEl = document.getElementById('map');
+    setupMap();
+    if (VB) requestAnimationFrame(() => applyVB());
+    const mj = document.getElementById('mapjump');
+    [['全体', null], ['梅田', 'umeda'], ['千里中央', 'senchu'], ['エキスポシティ', 'expo'], ['箕面', 'minoh']].forEach(([l, k]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.onclick = () => jump(k); mj.appendChild(b);
+    });
+  }
+  drawMap(T, area);
+  renderPanel(T, area);
+}
+function setupMap() {
+  const box = document.getElementById('mapbox');
+  const pts = new Map(); let start = null;
+  const toUser = (cx, cy) => { const r = svgEl.getBoundingClientRect(); return [VB.x + (cx - r.left) / r.width * VB.w, VB.y + (cy - r.top) / r.height * VB.h]; };
+  svgEl.addEventListener('pointerdown', e => {
+    svgEl.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    start = { vb: { ...VB }, pts: new Map(pts), moved: false, target: e.target };
+  });
+  svgEl.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId) || !start) return;
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    const r = svgEl.getBoundingClientRect();
+    if (pts.size === 1) {
+      const [sx, sy] = start.pts.get(e.pointerId) || [e.clientX, e.clientY];
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.hypot(dx, dy) > 4) { start.moved = true; svgEl.classList.add('dragging'); }
+      if (start.moved) { VB.x = start.vb.x - dx / r.width * start.vb.w; VB.y = start.vb.y - dy / r.height * start.vb.h; applyVB(); }
+    } else if (pts.size === 2) {
+      start.moved = true;
+      const [a, b] = [...pts.values()], [a0, b0] = [...start.pts.values()];
+      if (!b0) return;
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]), d0 = Math.hypot(a0[0] - b0[0], a0[1] - b0[1]);
+      const k = d0 / Math.max(d, 1);
+      const mx = (a0[0] + b0[0]) / 2, my = (a0[1] + b0[1]) / 2;
+      const ux = start.vb.x + (mx - r.left) / r.width * start.vb.w, uy = start.vb.y + (my - r.top) / r.height * start.vb.h;
+      VB.w = clampW(start.vb.w * k); VB.h = VB.w * r.height / r.width;
+      VB.x = ux - (mx - r.left) / r.width * VB.w; VB.y = uy - (my - r.top) / r.height * VB.h; applyVB();
+    }
+  });
+  const end = e => {
+    pts.delete(e.pointerId); svgEl.classList.remove('dragging');
+    if (start && !start.moved && pts.size === 0) {
+      const tg = start.target, g = tg && tg.closest && tg.closest('.mk');
+      if (g) onMarker(g.dataset.ids.split(','));
+    }
+    if (pts.size === 0) start = null; else start = { vb: { ...VB }, pts: new Map(pts), moved: true };
+  };
+  svgEl.addEventListener('pointerup', end); svgEl.addEventListener('pointercancel', end);
+  svgEl.addEventListener('wheel', e => { e.preventDefault(); const [ux, uy] = toUser(e.clientX, e.clientY); zoomAt(ux, uy, e.deltaY > 0 ? 1.25 : 0.8); }, { passive: false });
+  svgEl.addEventListener('keydown', e => { const g = e.target.closest('.mk'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onMarker(g.dataset.ids.split(',')); } });
+  document.getElementById('zin').onclick = () => zoomAt(VB.x + VB.w / 2, VB.y + VB.h / 2, 0.66);
+  document.getElementById('zout').onclick = () => zoomAt(VB.x + VB.w / 2, VB.y + VB.h / 2, 1.5);
+  new ResizeObserver(() => { if (VB) { const r = svgEl.getBoundingClientRect(); if (r.width) { const cx = VB.x + VB.w / 2, cy = VB.y + VB.h / 2; VB.h = VB.w * r.height / r.width; VB.y = cy - VB.h / 2; VB.x = cx - VB.w / 2; applyVB(); } } }).observe(box);
+}
+const clampW = w => Math.min(30000, Math.max(250, w));
+function zoomAt(ux, uy, k) { const nw = clampW(VB.w * k), kk = nw / VB.w; VB.x = ux - (ux - VB.x) * kk; VB.y = uy - (uy - VB.y) * kk; VB.w = nw; VB.h *= kk; applyVB(); }
+function fitBounds(list, pad = 900) {
+  if (!svgEl) return;
+  const r = svgEl.getBoundingClientRect(); const aspect = (r.height || 400) / (r.width || 600);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  list.forEach(([lat, lng]) => { const x = px(lng), y = py(lat); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
+  x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+  let w = x1 - x0, h = y1 - y0;
+  if (h / w > aspect) w = h / aspect; else h = w * aspect;
+  w = clampW(w); h = w * aspect;
+  VB = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h }; applyVB();
+}
+function fitArea(keep) {
+  if (state.view !== 'map' || !svgEl) return;
+  if (keep && VB && !state.shop) return;
+  const s = state.shop && SHOPS.find(x => x.id === state.shop);
+  if (s) { if (!VB || keep !== true) fitBounds([[s.lat, s.lng]], 600); else if (!VB) fitBounds([[s.lat, s.lng]], 600); return; }
+  const list = shopsInArea();
+  fitBounds(list.map(s => [s.lat, s.lng]), list.length > 1 ? 900 : 1500);
+}
+function jump(k) {
+  const P = { umeda: [[34.7015, 135.488], [34.709, 135.503]], senchu: [[34.8, 135.488], [34.815, 135.503]], expo: [[34.8, 135.527], [34.812, 135.54]], minoh: [[34.826, 135.462], [34.84, 135.5]] };
+  if (!k) { fitBounds(SHOPS.map(s => [s.lat, s.lng])); return; }
+  fitBounds(P[k], 200);
+}
+let lastT = [], lastArea = [];
+function applyVB() { if (!VB) return; svgEl.setAttribute('viewBox', `${VB.x} ${VB.y} ${VB.w} ${VB.h}`); drawMarkers(); }
+function drawMap(T, area) {
+  lastT = T; lastArea = area;
+  if (!svgEl.querySelector('#base')) {
+    let g = '<g id="base">';
+    g += `<rect x="-20000" y="-20000" width="60000" height="60000" fill="var(--map-land)"/>`;
+    CITIES.forEach(([n, lat, lng]) => g += `<text class="citylabel" x="${px(lng)}" y="${py(lat)}" text-anchor="middle" data-fs="15">${n}</text>`);
+    LINES.forEach(L => {
+      g += `<polyline class="rail${L.mono ? ' mono' : ''}" data-w="${L.w}" points="${L.st.map(s => px(s[2]) + ',' + py(s[1])).join(' ')}"/>`;
+    });
+    const seen = new Set();
+    LINES.forEach(L => L.st.forEach(([n, lat, lng, major]) => {
+      const key = n + Math.round(lat * 200);
+      if (seen.has(key)) return; seen.add(key);
+      g += `<circle class="st" data-r="${major ? 3.6 : 2.4}" cx="${px(lng)}" cy="${py(lat)}"/>`;
+      g += `<text class="stlabel${major ? ' major' : ''}" data-fs="${major ? 11.5 : 10}" data-min="${major ? 0 : 1}" x="${px(lng)}" y="${py(lat)}" dx="0" dy="0">${n}</text>`;
+    }));
+    g += '</g><g id="markers"></g>';
+    svgEl.innerHTML = g;
+  }
+  drawMarkers();
+}
+function drawMarkers() {
+  if (!svgEl || !VB) return;
+  const r = svgEl.getBoundingClientRect(); if (!r.width) return;
+  const u = VB.w / r.width; // 1画面px あたりの地図単位
+  svgEl.querySelectorAll('.rail').forEach(p => p.setAttribute('stroke-width', p.dataset.w * u));
+  svgEl.querySelectorAll('.rail.mono').forEach(p => p.setAttribute('stroke-dasharray', `${6 * u} ${4 * u}`));
+  svgEl.querySelectorAll('.st').forEach(c => { c.setAttribute('r', c.dataset.r * u); c.setAttribute('stroke-width', 1.4 * u); });
+  const detailed = u < 9; // ズームしているときだけ小さな駅名も出す
+  svgEl.querySelectorAll('.stlabel').forEach(t => {
+    t.setAttribute('font-size', t.dataset.fs * u); t.setAttribute('dx', 6 * u); t.setAttribute('dy', 4 * u); t.setAttribute('stroke-width', 3 * u);
+    t.style.display = (t.dataset.min === '1' && !detailed) ? 'none' : '';
+  });
+  svgEl.querySelectorAll('.citylabel').forEach(t => t.setAttribute('font-size', t.dataset.fs * u));
+
+  // 近い店はまとめる（画面上で 26px 以内）
+  const T = lastT, areaSet = new Set(lastArea.map(s => s.id));
+  const vis = SHOPS.filter(s => areaSet.has(s.id));
+  const pos = vis.map(s => ({ s, x: px(s.lng), y: py(s.lat), hit: hitCount(s, T) }));
+  const groups = [];
+  pos.forEach(p => {
+    const g = groups.find(g => Math.hypot(g.x - p.x, g.y - p.y) / u < 26);
+    if (g) { g.m.push(p); g.x = g.m.reduce((a, b) => a + b.x, 0) / g.m.length; g.y = g.m.reduce((a, b) => a + b.y, 0) / g.m.length; }
+    else groups.push({ x: p.x, y: p.y, m: [p] });
+  });
+  let h = '';
+  groups.forEach(g => {
+    const ids = g.m.map(p => p.s.id);
+    const hit = g.m.reduce((a, p) => a + (p.hit > 0 ? 1 : 0), 0);
+    const dim = T.length && hit === 0;
+    const sel = ids.includes(state.shop) || (state.cluster && ids.join() === state.cluster.join());
+    const label = g.m.length > 1 ? `${g.m.length}店：${g.m.map(p => p.s.name).join('、')}` : g.m[0].s.name;
+    if (g.m.length === 1) {
+      const p = g.m[0], c = AREA_COLOR[p.s.area], R = (p.s.source === 'manual' ? 7 : 9) * u, man = p.s.source === 'manual';
+      h += `<g class="mk${dim ? ' dim' : ''}${sel ? ' sel' : ''}" data-ids="${ids}" tabindex="0" role="button" aria-label="${esc(label)}">
+        <circle class="ring" cx="${g.x}" cy="${g.y}" r="${R + 2.5 * u}" stroke="${c}" stroke-width="${(sel ? 3 : 2) * u}"${man ? ` stroke-dasharray="${3 * u} ${2 * u}"` : ''}/>
+        ${man ? '' : `<path d="M${g.x - R} ${g.y} A${R} ${R} 0 0 1 ${g.x + R} ${g.y} Z" fill="${c}"/>`}
+        <line x1="${g.x - R}" y1="${g.y}" x2="${g.x + R}" y2="${g.y}" stroke="${c}" stroke-width="${1.2 * u}"/>
+        ${T.length && p.hit ? `<circle class="badge" cx="${g.x + 11 * u}" cy="${g.y - 10 * u}" r="${8.5 * u}"/><text class="badgetxt" x="${g.x + 11 * u}" y="${g.y - 10 * u}" font-size="${9.5 * u}">${p.hit > 99 ? '99+' : p.hit}</text>` : ''}
+        ${u < 4 ? `<text x="${g.x}" y="${g.y + 22 * u}" font-size="${10.5 * u}" style="font-family:var(--font-ui);font-weight:500;paint-order:stroke;stroke:var(--map-land);stroke-width:${3 * u}px">${esc(shortName(p.s.name))}</text>` : ''}
+      </g>`;
+    } else {
+      const R = 15 * u, c = 'var(--fg)';
+      h += `<g class="mk${dim ? ' dim' : ''}${sel ? ' sel' : ''}" data-ids="${ids}" tabindex="0" role="button" aria-label="${esc(label)}">
+        <circle class="ring" cx="${g.x}" cy="${g.y}" r="${R}" stroke="${AREA_COLOR[g.m[0].s.area]}" stroke-width="${(sel ? 3.5 : 2.5) * u}"/>
+        <text x="${g.x}" y="${g.y}" font-size="${12 * u}">${T.length ? hit + '/' : ''}${g.m.length}</text>
+      </g>`;
+    }
+  });
+  svgEl.querySelector('#markers').innerHTML = h;
+}
+function shortName(n) {
+  return n.replace('ガシャポンバンダイオフィシャルショップ', '公式ショップ ').replace('ガシャポンのデパート', 'デパート ').replace('ガチャガチャの森', '森 ').replace(/^[#＃]C-pla/, 'C-pla ').trim();
+}
+function onMarker(ids) {
+  if (ids.length === 1) { selectShop(ids[0]); return; }
+  const ms = ids.map(id => SHOPS.find(s => s.id === id));
+  const spread = Math.max(...ms.map(a => Math.max(...ms.map(b => Math.hypot(px(a.lng) - px(b.lng), py(a.lat) - py(b.lat))))));
+  state.shop = null; state.cluster = ids;
+  if (spread > 40) fitBounds(ms.map(s => [s.lat, s.lng]), Math.max(120, spread * 0.6));
+  renderPanel(lastT, lastArea); drawMarkers();
+}
+function selectShop(id) {
+  state.shop = id; state.cluster = null; state.stock = 'all';
+  history.replaceState(null, '', '#shop-' + id);
+  const s = SHOPS.find(x => x.id === id);
+  if (state.view !== 'map') { state.view = 'map'; render(); }
+  const r = svgEl.getBoundingClientRect(), u = VB ? VB.w / r.width : Infinity;
+  if (u > 6) fitBounds([[s.lat, s.lng]], 600); else { VB.x = px(s.lng) - VB.w / 2; VB.y = py(s.lat) - VB.h / 2; applyVB(); }
+  renderPanel(lastT, lastArea); drawMarkers();
+  if (window.matchMedia('(max-width: 860px)').matches) document.getElementById('panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderPanel(T, area) {
+  const panel = document.getElementById('panel'); if (!panel) return;
+  const s = state.shop && SHOPS.find(x => x.id === state.shop);
+  if (s) { panel.innerHTML = shopDetail(s, T); bindShopDetail(panel, s); return; }
+  let list = area.slice();
+  let title = state.area === 'all' ? '全エリアの店舗' : `${D.areas.find(a => a.id === state.area).label}エリアの店舗`;
+  if (state.cluster) { list = state.cluster.map(id => SHOPS.find(x => x.id === id)); title = `この場所の ${list.length} 店`; }
+  const rows = list.map(s => ({ s, n: hitCount(s, T) })).sort((a, b) => (T.length ? b.n - a.n : 0) || (a.s.source === 'manual') - (b.s.source === 'manual') || a.s.area.localeCompare(b.s.area) || b.s.items.length - a.s.items.length);
+  panel.innerHTML = `<div class="panel-head">
+      ${state.cluster ? '<button class="back" type="button" id="back">← エリアの全店舗に戻る</button>' : ''}
+      <h2>${esc(title)}</h2>
+      <div class="hint">${T.length ? `「${esc(state.q.trim())}」が在庫にある店を上に並べています` : '数字は在庫に載っている商品の種類数。点線の丸は在庫情報のない店'}</div>
+    </div>
+    <div class="panel-body"><ul class="shoplist">${rows.map(({ s, n }) => `<li><button type="button" class="shoprow${T.length && !n ? ' none' : ''}" data-id="${s.id}">
+      <span class="capsule${s.source === 'manual' ? ' hollow' : ''}" style="--c:${AREA_COLOR[s.area]}"></span>
+      <span><span class="nm">${esc(s.name)}</span><br><span class="sub">${esc(D.areas.find(a => a.id === s.area).label)} ・ ${esc(s.kind)}</span></span>
+      ${s.source === 'manual' ? '<span class="cnt"><span class="sub">在庫情報<br>なし</span></span>' : `<span class="cnt">${T.length ? `<b>${n}</b> / ${s.items.length}` : `${s.items.length}`}<br><span class="sub">種</span></span>`}
+    </button></li>`).join('')}</ul></div>`;
+  panel.querySelectorAll('.shoprow').forEach(b => {
+    b.onclick = () => selectShop(b.dataset.id);
+    b.onmouseenter = () => svgEl.querySelectorAll('.mk').forEach(m => m.classList.toggle('sel', m.dataset.ids.split(',').includes(b.dataset.id)));
+    b.onmouseleave = () => drawMarkers();
+  });
+  const back = panel.querySelector('#back'); if (back) back.onclick = () => { state.cluster = null; renderPanel(lastT, lastArea); drawMarkers(); };
+}
+function shopItems(s, T) {
+  let items = s.items.map(([j, st]) => ({ j, st, p: PRODUCTS[j] || { name: '?', month: '' } })).filter(x => matches(x.p.name, T));
+  if (state.stock === 'few') items = items.filter(x => x.st === 'few');
+  if (state.stock === 'new') items = items.filter(x => isNew(s.id, x.j) || isThisMonth(x.j));
+  const sorters = { new: (a, b) => (b.p.month || '').localeCompare(a.p.month || ''), cheap: (a, b) => (a.p.price || 0) - (b.p.price || 0), name: (a, b) => a.p.name.localeCompare(b.p.name, 'ja') };
+  return items.sort(sorters[state.sort]);
+}
+function itemTags(sid, x) {
+  const t = [];
+  if (sid && isNew(sid, x.j)) t.push('<span class="pill new">新入荷</span>');
+  else if (isThisMonth(x.j)) t.push('<span class="pill new">今月発売</span>');
+  if (x.st) t.push(x.st === 'few' ? '<span class="pill few">△ 残りわずか</span>' : '<span class="pill ok">○ 在庫あり</span>');
+  if (x.p.cat && x.p.cat !== 'ガシャポン') t.push(`<span class="pill cat">${esc(x.p.cat)}</span>`);
+  if (x.p.month) t.push(`<span>${+x.p.month.slice(0, 4)}年${+x.p.month.slice(4)}月発売</span>`);
+  return t.join('');
+}
+function shopDetail(s, T) {
+  const items = shopItems(s, T);
+  const shown = items.slice(0, state.limit);
+  const area = D.areas.find(a => a.id === s.area).label;
+  return `<div class="panel-head">
+      <button class="back" type="button" id="back">← 店舗一覧に戻る</button>
+      <h2><span class="capsule" style="--c:${AREA_COLOR[s.area]};display:inline-block;vertical-align:-1px;margin-right:6px"></span>${esc(s.name)}</h2>
+      ${s.note ? `<div class="hint">※${esc(s.note)}</div>` : ''}
+      <dl class="meta"><dt>エリア</dt><dd>${esc(area)}・${esc(s.kind)}</dd><dt>住所</dt><dd>${esc(s.address)}${s.approx ? '（地図上の位置は概算）' : ''}</dd>${s.hours ? `<dt>営業</dt><dd>${esc(s.hours)}</dd>` : ''}${s.tel ? `<dt>電話</dt><dd>${esc(s.tel)}</dd>` : ''}${s.source === 'manual' ? '' : `<dt>在庫更新</dt><dd>${esc(s.updated || '—')}</dd>`}</dl>
+      <div class="links"><a href="${gmap(s)}" target="_blank" rel="noopener">Googleマップで開く</a>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">ガシャポンどこ？の店舗ページ</a>` : ''}${s.srcUrl ? `<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">掲載元の情報</a>` : ''}${s.officialUrl ? `<a href="${esc(s.officialUrl)}" target="_blank" rel="noopener">公式ショップページ</a>` : ''}</div>
+      ${s.source === 'manual' ? '' : `<div class="tools">
+        <select id="sort" aria-label="並び順"><option value="new">新しい順</option><option value="cheap">安い順</option><option value="name">名前順</option></select>
+        <select id="stock" aria-label="絞り込み"><option value="all">すべて</option><option value="new">新着・今月発売</option><option value="few">残りわずか</option></select>
+        <span class="hint">${T.length ? `「${esc(state.q.trim())}」 ` : ''}${items.length} / ${s.items.length} 種</span>
+      </div>`}
+    </div>
+    ${s.source === 'manual' ? `<div class="panel-body"><div class="noinv">この店はガシャポンどこ？に在庫を載せていないので、置いている商品はここでは分かりません。ガチャの設置は確認済みです。</div></div>` : `
+    <div class="panel-body">${items.length ? `<ul class="items">${shown.map(x => `<li class="item">
+      <span class="nm"><a href="https://gashapon.jp/products/detail.php?jan_code=${x.j}" target="_blank" rel="noopener">${hilite(x.p.name, state.q)}</a></span>
+      <span class="price">${yen(x.p.price)}</span>
+      <span class="tags">${itemTags(s.id, x)}</span></li>`).join('')}</ul>${items.length > shown.length ? `<button class="more" type="button" id="more">さらに表示（残り ${items.length - shown.length}）</button>` : ''}`
+      : `<div class="empty">${T.length ? `この店の在庫一覧に「${esc(state.q.trim())}」はありません。` : '該当する商品がありません。'}</div>`}</div>`}`;
+}
+function bindShopDetail(panel, s) {
+  panel.querySelector('#back').onclick = () => { state.shop = null; history.replaceState(null, '', '#map'); renderPanel(lastT, lastArea); drawMarkers(); };
+  const so = panel.querySelector('#sort'), st = panel.querySelector('#stock');
+  if (!so) return;
+  so.value = state.sort; st.value = state.stock;
+  so.onchange = () => { state.sort = so.value; renderPanel(lastT, lastArea); };
+  st.onchange = () => { state.stock = st.value; renderPanel(lastT, lastArea); };
+  const m = panel.querySelector('#more'); if (m) m.onclick = () => { state.limit += 200; renderPanel(lastT, lastArea); };
+}
+
+// ---- 商品ビュー ----
+function productHits(T) {
+  const area = new Set(shopsInArea().map(s => s.id));
+  const map = new Map();
+  SHOPS.forEach(s => { if (!area.has(s.id)) return; s.items.forEach(([j, st]) => { const p = PRODUCTS[j]; if (!p || !matches(p.name, T)) return; if (!map.has(j)) map.set(j, { j, p, shops: [] }); map.get(j).shops.push({ s, st }); }); });
+  return [...map.values()].sort((a, b) => (b.p.month || '').localeCompare(a.p.month || '') || b.shops.length - a.shops.length);
+}
+function renderItemsView(main, T, hits) {
+  const shown = hits.slice(0, state.limit);
+  main.innerHTML = `<section class="view-list">
+    <div class="listhead"><p>${T.length ? `「${esc(state.q.trim())}」の在庫がある商品 ${hits.length} 種` : `いま在庫に載っている商品 ${hits.length} 種（新しい順）`}。店名を押すと地図でその店を開きます。</p></div>
+    ${hits.length ? `<ul class="items">${shown.map(x => `<li class="item">
+      <span class="nm"><a href="https://gashapon.jp/products/detail.php?jan_code=${x.j}" target="_blank" rel="noopener">${hilite(x.p.name, state.q)}</a></span>
+      <span class="price">${yen(x.p.price)}</span>
+      <span class="tags">${itemTags(null, { j: x.j, p: x.p })}<span>${x.shops.length}店にあり</span></span>
+      <span class="shopchips">${x.shops.map(({ s, st }) => `<button type="button" class="shopchip" data-id="${s.id}"><span class="capsule" style="--c:${AREA_COLOR[s.area]}"></span>${esc(shortName(s.name))}<span class="s ${st}">${st === 'few' ? '△' : '○'}</span></button>`).join('')}</span>
+    </li>`).join('')}</ul>${hits.length > shown.length ? `<button class="more" type="button" id="more">さらに表示（残り ${hits.length - shown.length}）</button>` : ''}`
+    : `<div class="empty">「${esc(state.q.trim())}」を在庫に載せている店は、このエリアにはありません。「発売予定」タブも確認してください。</div>`}
+  </section>`;
+  main.querySelectorAll('.shopchip').forEach(b => b.onclick = () => { state.view = 'map'; state.shop = b.dataset.id; render(); selectShop(b.dataset.id); });
+  const m = main.querySelector('#more'); if (m) m.onclick = () => { state.limit += 200; render(); };
+}
+
+// ---- 発売予定ビュー ----
+function upcomingHits(T) { return (D.upcoming || []).filter(u => matches(u.name, T)); }
+function renderUpcomingView(main, T, up) {
+  const groups = new Map();
+  up.forEach(u => { const k = `${+u.ym.slice(0, 4)}年${+u.ym.slice(4)}月`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(u); });
+  let body = '';
+  for (const [k, list] of groups) {
+    body += `<div class="group-h">${esc(k)}（${list.length}件）</div><ul class="items">` + list.map(u => `<li class="item">
+      <span class="nm"><a href="${esc(u.url)}" target="_blank" rel="noopener">${hilite(u.name, state.q)}</a></span>
+      <span class="price">${yen(u.price)}</span>
+      <span class="tags"><span class="pill cat">${esc(u.maker)}</span><span>${esc(u.when)}</span>${u.restock ? '<span class="pill few">再販</span>' : ''}${u.cat && u.cat !== 'ガシャポン' ? `<span class="pill cat">${esc(u.cat)}</span>` : ''}</span>
+    </li>`).join('') + '</ul>';
+  }
+  main.innerHTML = `<section class="view-list">
+    <div class="listhead"><p>メーカーが公表している発売予定です（バンダイは週単位、タカラトミーアーツは週または月単位）。どの店に入るかは公表されていないので、専門店や公式ショップを中心に、発売週以降に順次並びます。</p></div>
+    ${up.length ? body : `<div class="empty">「${esc(state.q.trim())}」の発売予定は見つかりませんでした。</div>`}
+  </section>`;
+}
+})();
+</script>
