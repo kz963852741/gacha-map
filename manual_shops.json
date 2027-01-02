@@ -35,6 +35,10 @@
     {"name": "GiGO KITTE大阪", "area": "umeda", "kind": "ゲームセンター", "address": "大阪府大阪市北区梅田3-2-2 KITTE大阪6F", "lat": 34.700523, "lng": 135.494797, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
     {"name": "CAPCOM CONNECT SPACE KITTE大阪", "area": "umeda", "kind": "キャラクターショップ", "address": "大阪府大阪市北区梅田3-2-2 KITTE大阪3F", "lat": 34.7006, "lng": 135.4949, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
     {"name": "GiGO東梅田", "area": "umeda", "kind": "ゲームセンター", "address": "大阪府大阪市北区堂山町9-28", "lat": 34.703194, "lng": 135.50415, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
-    {"name": "GiGO大阪第4ビル", "area": "umeda", "kind": "ゲームセンター", "address": "大阪府大阪市北区梅田1-11-4 大阪駅前第4ビルB1F", "lat": 34.699879, "lng": 135.498857, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"}
+    {"name": "GiGO大阪第4ビル", "area": "umeda", "kind": "ゲームセンター", "address": "大阪府大阪市北区梅田1-11-4 大阪駅前第4ビルB1F", "lat": 34.699879, "lng": 135.498857, "src": "https://www.capsulebase.jp/area/%E6%A2%85%E7%94%B0"},
+    {"name": "ガチャワールド ルクアサウス1号店", "area": "umeda", "kind": "専門店", "address": "大阪府大阪市北区梅田3-1-1 ルクアサウス 11F（キャラクターズワールド）", "lat": 34.70185, "lng": 135.49634, "approx": true, "hours": "10:00～20:00", "note": "混雑時はフロアの入場制限あり", "src": "https://www.lucua.jp/shopguide/id2037.html"},
+    {"name": "ガチャワールド ルクアサウス2号店", "area": "umeda", "kind": "専門店", "address": "大阪府大阪市北区梅田3-1-1 ルクアサウス 15F", "lat": 34.70185, "lng": 135.49634, "approx": true, "src": "https://happyell.co.jp/lucua-south-open2026"},
+    {"name": "スシローお初天神通り店", "area": "umeda", "kind": "飲食店", "address": "大阪府大阪市北区曽根崎2-15-20 SWINGうめだ5F", "lat": 34.701767, "lng": 135.500849, "hours": "月～金 11:00～23:00、土日祝 10:30～23:00", "src": "https://www.akindo-sushiro.co.jp/shop/detail.php?id=2442"},
+    {"name": "スシローリンクス梅田店", "area": "umeda", "kind": "飲食店", "address": "大阪府大阪市北区大深町1-1 LINKS UMEDA 8F", "lat": 34.704558, "lng": 135.496864, "hours": "11:00～23:00", "src": "https://www.akindo-sushiro.co.jp/shop/detail.php?id=2866"}
   ]
 }

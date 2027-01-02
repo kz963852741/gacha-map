@@ -319,6 +319,18 @@ def add_cpla_shops(shops):
         print('  #C-pla公式一覧から追加:', name)
 
 
+def attach_island_links(shops):
+    """gacha_island.json の対応表から、ガチャガチャアイランドの店舗ページへのリンクを付ける（データは取り込まない）"""
+    links = json.load(open(os.path.join(BASE, 'gacha_island.json'), encoding='utf-8'))['shops']
+    def norm(x):
+        return re.sub(r'[\s#・]', '', unicodedata.normalize('NFKC', x).lower())
+    table = {norm(k): u for k, u in links.items()}
+    for s in shops.values():
+        s['islandUrl'] = table.pop(norm(s['name']), '')
+    if table:
+        print('  ガチャガチャアイランドの対応表で、該当する店がないもの:', list(table.values()))
+
+
 def main():
     print('店舗を取得中…')
     shops = fetch_shops()
@@ -337,6 +349,7 @@ def main():
         time.sleep(0.4)
     add_cpla_shops(shops)
     add_manual_shops(shops)
+    attach_island_links(shops)
 
     # 新入荷：過去のどのスナップショットにもなかった「店×商品」だけを新入荷とする。
     # 前回分だけと比べると、在庫一覧から一時的に消えて戻った商品まで新入荷になってしまうため（2026-11-26に修正）。

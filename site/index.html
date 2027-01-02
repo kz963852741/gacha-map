@@ -151,6 +151,7 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 2px; paddi
 .chip.toggle[aria-pressed="true"] { background: var(--surface-2); color: var(--fg); border-color: var(--faint); }
 .chip.only[aria-pressed="true"] { background: var(--accent-soft); color: var(--fg); border-color: var(--accent); }
 .capsule.hollow { background: var(--surface); border-style: dashed; }
+.links .island { font-weight: 700; }
 .noinv { margin: 12px 14px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .86rem; }
 @media (max-width: 600px) {
   .wrap { padding-block: 12px 32px; gap: 10px; }
@@ -281,7 +282,7 @@ function init(data) {
   D = data; SHOPS = data.shops; PRODUCTS = data.products; NEWKEYS = data.firstSeen || {};
   CUR_YM = data.generated.slice(0, 7).replace('-', '');
   document.getElementById('updated').textContent = `在庫データ ${data.generated} 時点`;
-  document.getElementById('sources').innerHTML = `出典：<a href="https://gashapon.jp/shop/gplus.php" target="_blank" rel="noopener">ガシャポンどこ？</a>、<a href="https://gashapon.jp/schedule/" target="_blank" rel="noopener">ガシャポン 発売スケジュール</a>、<a href="https://www.takaratomy-arts.co.jp/items/gacha/calendar/" target="_blank" rel="noopener">タカラトミーアーツ ガチャ発売カレンダー</a>、<a href="https://www.capsulebase.jp/" target="_blank" rel="noopener">Capsule Base</a>、<a href="https://toshin.jpn.com/shop/" target="_blank" rel="noopener">#C-pla 店舗一覧</a>`;
+  document.getElementById('sources').innerHTML = `出典：<a href="https://gashapon.jp/shop/gplus.php" target="_blank" rel="noopener">ガシャポンどこ？</a>、<a href="https://gashapon.jp/schedule/" target="_blank" rel="noopener">ガシャポン 発売スケジュール</a>、<a href="https://www.takaratomy-arts.co.jp/items/gacha/calendar/" target="_blank" rel="noopener">タカラトミーアーツ ガチャ発売カレンダー</a>、<a href="https://www.capsulebase.jp/" target="_blank" rel="noopener">Capsule Base</a>、<a href="https://toshin.jpn.com/shop/" target="_blank" rel="noopener">#C-pla 店舗一覧</a>。入荷情報のリンク先：<a href="https://gacha-island.jp/" target="_blank" rel="noopener">ガチャガチャアイランド</a>（外部サイト）`;
   const sg = document.getElementById('suggest');
   SUGGEST.forEach(w => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = w; b.onclick = () => setQ(state.q.trim() === w ? '' : w); sg.appendChild(b); });
   const ar = document.getElementById('areas');
@@ -355,7 +356,7 @@ function render() {
   const hint = document.getElementById('hint');
   if (T.length) {
     const syn = T.some(a => a.length > 1) ? '（関連する名前も含めています）' : '';
-    hint.innerHTML = `「<b>${esc(state.q.trim())}</b>」は <b>${hitShops.length}</b> 店で在庫あり・商品 <b>${prodHits.length}</b> 種、発売予定 <b>${up.length}</b> 件${syn}`;
+    hint.innerHTML = `「<b>${esc(state.q.trim())}</b>」は <b>${hitShops.length}</b> 店で在庫あり・商品 <b>${prodHits.length}</b> 種、発売予定 <b>${up.length}</b> 件${syn} <a href="https://gacha-island.jp/?s=${encodeURIComponent(state.q.trim())}" target="_blank" rel="noopener">「${esc(state.q.trim())}」をガチャガチャアイランドでも探す（他社の商品も）</a>`;
   } else hint.textContent = '店舗を地図かリストから選ぶと、その店の在庫一覧が出ます。キーワードを入れると、その商品がある店だけが地図に残ります。';
 
   const main = document.getElementById('main');
@@ -603,14 +604,14 @@ function shopDetail(s, T) {
       <h2><span class="capsule" style="--c:${AREA_COLOR[s.area]};display:inline-block;vertical-align:-1px;margin-right:6px"></span>${esc(s.name)}</h2>
       ${s.note ? `<div class="hint">※${esc(s.note)}</div>` : ''}
       <dl class="meta"><dt>エリア</dt><dd>${esc(area)}・${esc(s.kind)}</dd><dt>住所</dt><dd>${esc(s.address)}${s.approx ? '（地図上の位置は概算）' : ''}</dd>${s.hours ? `<dt>営業</dt><dd>${esc(s.hours)}</dd>` : ''}${s.tel ? `<dt>電話</dt><dd>${esc(s.tel)}</dd>` : ''}${s.source === 'manual' ? '' : `<dt>在庫更新</dt><dd>${esc(s.updated || '—')}</dd>`}</dl>
-      <div class="links"><a href="${gmap(s)}" target="_blank" rel="noopener">Googleマップで開く</a>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">ガシャポンどこ？の店舗ページ</a>` : ''}${s.srcUrl ? `<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">掲載元の情報</a>` : ''}${s.officialUrl ? `<a href="${esc(s.officialUrl)}" target="_blank" rel="noopener">公式ショップページ</a>` : ''}</div>
+      <div class="links">${s.islandUrl ? `<a class="island" href="${esc(s.islandUrl)}" target="_blank" rel="noopener">入荷情報を見る（ガチャガチャアイランド）</a>` : ''}<a href="${gmap(s)}" target="_blank" rel="noopener">Googleマップで開く</a>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">ガシャポンどこ？の店舗ページ</a>` : ''}${s.srcUrl ? `<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">掲載元の情報</a>` : ''}${s.officialUrl ? `<a href="${esc(s.officialUrl)}" target="_blank" rel="noopener">公式ショップページ</a>` : ''}</div>
       ${s.source === 'manual' ? '' : `<div class="tools">
         <select id="sort" aria-label="並び順"><option value="new">新しい順</option><option value="cheap">安い順</option><option value="name">名前順</option></select>
         <select id="stock" aria-label="絞り込み"><option value="all">すべて</option><option value="new">新着・今月発売</option><option value="few">残りわずか</option></select>
         <span class="hint">${T.length ? `「${esc(state.q.trim())}」 ` : ''}${items.length} / ${s.items.length} 種</span>
       </div>`}
     </div>
-    ${s.source === 'manual' ? `<div class="panel-body"><div class="noinv">この店はガシャポンどこ？に在庫を載せていないので、置いている商品はここでは分かりません。ガチャの設置は確認済みです。</div></div>` : `
+    ${s.source === 'manual' ? `<div class="panel-body"><div class="noinv">この店はガシャポンどこ？に在庫を載せていないので、置いている商品はここでは分かりません。${s.islandUrl ? '上の「入荷情報を見る」から、外部サイトで最近の入荷を確認できます（独自調査のため、実際と違うことがあります）。' : ''}</div></div>` : `
     <div class="panel-body">${items.length ? `<ul class="items">${shown.map(x => `<li class="item">
       <span class="nm"><a href="https://gashapon.jp/products/detail.php?jan_code=${x.j}" target="_blank" rel="noopener">${hilite(x.p.name, state.q)}</a></span>
       <span class="price">${yen(x.p.price)}</span>
