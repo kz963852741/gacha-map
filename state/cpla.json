@@ -1,0 +1,259 @@
+{
+ "https://toshin.jpn.com/shop/阪急三番街南館店/": {
+  "address": "大阪府大阪市北区芝田1丁目1番3号 阪急三番街南館 地下1階",
+  "hours": "10:00～21:00",
+  "lat": 34.7047,
+  "lng": 135.4988,
+  "approx": true,
+  "name": "阪急三番街南館店",
+  "note": "2026年12月23日オープン"
+ },
+ "https://toshin.jpn.com/shop/高槻阪急スクエア店/": {
+  "address": "大阪府高槻市白梅町4-1 高槻阪急スクエア 5階",
+  "hours": "10:00〜20:00",
+  "lat": 34.85421,
+  "lng": 135.618149,
+  "approx": false,
+  "name": "高槻阪急スクエア店"
+ },
+ "https://toshin.jpn.com/shop/もりのみやキューズモールbase店/": {
+  "address": "大阪府大阪市中央区森ノ宮中央二丁目1番70号 もりのみやキューズモールBASE 1階",
+  "hours": "10:00〜20:00",
+  "lat": 34.681282,
+  "lng": 135.531342,
+  "approx": false,
+  "name": "もりのみやキューズモールBASE店"
+ },
+ "https://toshin.jpn.com/shop/十三駅東口店/": {
+  "address": "大阪府大阪市淀川区十三東2丁目9-2 1階・2階",
+  "hours": "10:00〜22:00",
+  "lat": 34.719803,
+  "lng": 135.483292,
+  "approx": false,
+  "name": "十三駅東口店"
+ },
+ "https://toshin.jpn.com/shop/岸和田カンカンwest店/": {
+  "address": "大阪府岸和田市港緑町2-1 岸和田カンカンベイサイドモールWEST棟 1階",
+  "hours": "10:00〜20:00",
+  "lat": 34.466705,
+  "lng": 135.371613,
+  "approx": false,
+  "name": "岸和田カンカンベイサイドモールWEST店"
+ },
+ "https://toshin.jpn.com/shop/京阪京橋駅店/": {
+  "address": "大阪府大阪市都島区東野田町2丁目1番38号 京阪京橋駅 改札内3階コンコース",
+  "hours": "10:00〜22:00",
+  "lat": 34.697414,
+  "lng": 135.533218,
+  "approx": false,
+  "name": "京阪京橋駅店"
+ },
+ "https://toshin.jpn.com/shop/岸和田カンカンeast店/": {
+  "address": "大阪府岸和田市港緑町2－1 岸和田カンカンベイサイドモールEAST棟 1階",
+  "hours": "10:00〜20:00",
+  "lat": 34.466705,
+  "lng": 135.371613,
+  "approx": false,
+  "name": "岸和田カンカンベイサイドモールEAST店"
+ },
+ "https://toshin.jpn.com/shop/梅田茶屋町店/": {
+  "address": "大阪府大阪市北区茶屋町2-19 JPR茶屋町ビル 1階・2階・3階",
+  "hours": "10:00～23:00",
+  "lat": 34.705994,
+  "lng": 135.498901,
+  "approx": false,
+  "name": "梅田茶屋町店"
+ },
+ "https://toshin.jpn.com/shop/プラットプラット堺店/": {
+  "address": "大阪府堺市堺区戎島町3-22-1 プラットプラット2階",
+  "hours": "10:00～21:00",
+  "lat": 34.582748,
+  "lng": 135.469559,
+  "approx": false,
+  "name": "プラットプラット堺店"
+ },
+ "https://toshin.jpn.com/shop/樟葉駅前店/": {
+  "address": "大阪府枚方市楠葉花園町14番10号 京阪くずは駅ビル",
+  "hours": "10:00～21:00",
+  "lat": 34.860241,
+  "lng": 135.67421,
+  "approx": false,
+  "name": "樟葉駅前店"
+ },
+ "https://toshin.jpn.com/shop/南海なんば駅店/": {
+  "address": "大阪府大阪市中央区難波5丁目1番60号 2階駅構内",
+  "hours": "11:00～21:00",
+  "lat": 34.664921,
+  "lng": 135.501114,
+  "approx": false,
+  "name": "南海なんば駅店"
+ },
+ "https://toshin.jpn.com/shop/なんばcity店/": {
+  "address": "大阪府大阪市中央区難波5丁目1番60号 なんばCITY本館地下 2階",
+  "hours": "11:00～21:30",
+  "lat": 34.664921,
+  "lng": 135.501114,
+  "approx": false,
+  "name": "なんばCITY店"
+ },
+ "https://toshin.jpn.com/shop/ekimo天王寺west店/": {
+  "address": "大阪府大阪市阿倍野区阿倍野筋一丁目1番48号 ekimo天王寺WEST",
+  "hours": "10:00～22:00",
+  "lat": 34.646328,
+  "lng": 135.513794,
+  "approx": false,
+  "name": "ekimo天王寺WEST店"
+ },
+ "https://toshin.jpn.com/shop/大阪心斎橋筋1丁目店/": {
+  "address": "大阪府大阪市中央区心斎橋筋1丁目5番21号 三和スリーケイビル 1階・2階",
+  "hours": "10:00～23:00",
+  "lat": 34.67239,
+  "lng": 135.501373,
+  "approx": false,
+  "name": "大阪心斎橋筋1丁目店"
+ },
+ "https://toshin.jpn.com/shop/近鉄鶴橋駅店/": {
+  "address": "大阪府大阪市生野区鶴橋2丁目1-20 鶴橋駅構内 西3階コンコース",
+  "hours": "10:00～22:00",
+  "lat": 34.665318,
+  "lng": 135.532227,
+  "approx": false,
+  "name": "近鉄鶴橋駅店"
+ },
+ "https://toshin.jpn.com/shop/天王寺mio店/": {
+  "address": "大阪府大阪市天王寺区悲田院町10-39 天王寺MIO 本館5階",
+  "hours": "10:30～20:30",
+  "lat": 34.647064,
+  "lng": 135.513474,
+  "approx": false,
+  "name": "天王寺MIO店"
+ },
+ "https://toshin.jpn.com/shop/ポップタウン住道オペラパーク店/": {
+  "address": "大阪府大東市赤井1丁目4番1号 ポップタウン住道オペラパーク 東館2階・南館3階",
+  "hours": "10:00～20:00",
+  "lat": 34.70892,
+  "lng": 135.619995,
+  "approx": false,
+  "name": "ポップタウン住道オペラパーク店"
+ },
+ "https://toshin.jpn.com/shop/大阪心斎橋筋南店2号館/": {
+  "address": "大阪府大阪市中央区心斎橋筋2丁目3番27号 心央ビル 1階",
+  "hours": "10:00~22:00",
+  "lat": 34.670242,
+  "lng": 135.501328,
+  "approx": false,
+  "name": "大阪心斎橋筋南店2号館"
+ },
+ "https://toshin.jpn.com/shop/大阪心斎橋筋南店1号館/": {
+  "address": "大阪府大阪市中央区心斎橋筋2丁目6-3 心斎橋ミュージアム 1階・2階",
+  "hours": "10:00～23:00",
+  "lat": 34.670101,
+  "lng": 135.501251,
+  "approx": false,
+  "name": "大阪心斎橋筋南店1号館"
+ },
+ "https://toshin.jpn.com/shop/ekimo天王寺店/": {
+  "address": "大阪府大阪市阿倍野区阿倍野筋1丁目1-48 ekimo天王寺EAST",
+  "hours": "10:00～22:00",
+  "lat": 34.646328,
+  "lng": 135.513794,
+  "approx": false,
+  "name": "ekimo天王寺店"
+ },
+ "https://toshin.jpn.com/shop/天神橋筋四番街店/": {
+  "address": "大阪府大阪市北区天神橋4丁目7-23",
+  "hours": "10:00～23:00",
+  "lat": 34.704006,
+  "lng": 135.511414,
+  "approx": false,
+  "name": "天神橋筋四番街店"
+ },
+ "https://toshin.jpn.com/shop/大阪心斎橋筋北店/": {
+  "address": "大阪府大阪市中央区南船場3丁目10−11 リンクス心斎橋 1階",
+  "hours": "10:00～23:00",
+  "lat": 34.676788,
+  "lng": 135.501053,
+  "approx": false,
+  "name": "大阪心斎橋筋北店"
+ },
+ "https://toshin.jpn.com/shop/くずはモール店/": {
+  "address": "大阪府枚方市楠葉花園町15-1 くずはモール本館 ミドリノモール 3階",
+  "hours": "平日 10:00~20:00 土日祝 10:00~21:00",
+  "lat": 34.861504,
+  "lng": 135.677216,
+  "approx": false,
+  "name": "くずはモール店"
+ },
+ "https://toshin.jpn.com/shop/ekimoなんば店/": {
+  "address": "大阪府大阪市中央区難波1丁目9-7 なんば駅 ekimoなんば内",
+  "hours": "10:00～22:00",
+  "lat": 34.667336,
+  "lng": 135.500717,
+  "approx": false,
+  "name": "ekimoなんば店"
+ },
+ "https://toshin.jpn.com/shop/大阪心斎橋筋店-3/": {
+  "address": "大阪府大阪市中央区心斎橋筋2丁目7-3 クロワシビル 1階・2階・3階",
+  "hours": "10:00～23:00",
+  "lat": 34.67083,
+  "lng": 135.501266,
+  "approx": false,
+  "name": "大阪心斎橋筋店"
+ },
+ "https://toshin.jpn.com/shop/みのおキューズモール店/": {
+  "address": "大阪府箕面市西宿1丁目15-30 みのおキューズモール EAST1-1階",
+  "hours": "10:00～20:00",
+  "lat": 34.832684,
+  "lng": 135.489944,
+  "approx": false,
+  "name": "みのおキューズモール店"
+ },
+ "https://toshin.jpn.com/shop/阪急三番街店/": {
+  "address": "大阪府大阪市北区芝田1丁目1-3 阪急三番街 北館1階",
+  "hours": "10:00～21:00",
+  "lat": 34.706,
+  "lng": 135.4983,
+  "approx": true,
+  "name": "阪急三番街店"
+ },
+ "https://toshin.jpn.com/shop/パンジョ大阪店/": {
+  "address": "大阪府堺市南区茶山台1丁目3-1 パンジョ 3階",
+  "hours": "10:00～20:00",
+  "lat": 34.495335,
+  "lng": 135.513763,
+  "approx": true,
+  "name": "パンジョ大阪店"
+ },
+ "https://toshin.jpn.com/shop/lucua大阪店/": {
+  "address": "大阪府大阪市北区梅田3丁目1-3 LUCUAosaka 5階",
+  "hours": "10:30～20:30",
+  "lat": 34.701881,
+  "lng": 135.496338,
+  "approx": false,
+  "name": "LUCUA大阪店"
+ },
+ "https://toshin.jpn.com/shop/あべのキューズモール店/": {
+  "address": "大阪府大阪市阿倍野区阿倍野筋1丁目6-1 あべのキューズモール 3階",
+  "hours": "10:00～21:00",
+  "lat": 34.646053,
+  "lng": 135.512772,
+  "approx": false,
+  "name": "あべのキューズモール店"
+ },
+ "https://toshin.jpn.com/shop/nambaなんなん店/": {
+  "address": "大阪府大阪市中央区難波5丁目 NAMBAなんなん なんなんタウン4号",
+  "hours": "10:00～21:00",
+  "lat": 34.664261,
+  "lng": 135.501404,
+  "approx": true,
+  "name": "NAMBAなんなん店"
+ },
+ "https://toshin.jpn.com/shop/京阪シティモール店/": {
+  "address": "大阪府大阪市中央区天満橋京町1番1号 京阪シティモール店 2階",
+  "hours": "10:00～21:00",
+  "lat": 34.690426,
+  "lng": 135.51712,
+  "approx": false,
+  "name": "京阪シティモール店"
+ }
+}

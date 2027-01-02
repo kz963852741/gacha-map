@@ -199,7 +199,7 @@ footer p { margin: 0; max-width: 80ch; }
   <main id="main"><div class="loading">データを読み込んでいます…</div></main>
 
   <footer>
-    <p>点線の丸で示した店は、ガシャポンどこ？に載っていない設置店です（Capsule Baseや地域ニュースで確認）。これらの店は在庫が分かりません。「在庫が見られる店だけ」を押すと非表示になります。</p>
+    <p>点線の丸で示した店は、ガシャポンどこ？に載っていない設置店です（#C-pla公式の店舗一覧、Capsule Base、地域ニュースで確認）。これらの店は在庫が分かりません。「在庫が見られる店だけ」を押すと非表示になります。</p>
     <p>在庫はバンダイ「ガシャポンどこ？」に各店が登録しているバンダイ商品だけです（○=11個以上、△=残りわずか）。タカラトミーアーツなど他メーカーの商品も店頭にはありますが、ここには出ません。実際の在庫と違うことがあります。</p>
     <p>発売予定はメーカーの公式スケジュールです。店頭に並ぶ時期は店ごとに前後します。地図は位置関係をつかむための略図です。正確な場所は各店の「Googleマップで開く」から確認してください。</p>
     <p id="sources"></p>
@@ -281,7 +281,7 @@ function init(data) {
   D = data; SHOPS = data.shops; PRODUCTS = data.products; NEWKEYS = data.firstSeen || {};
   CUR_YM = data.generated.slice(0, 7).replace('-', '');
   document.getElementById('updated').textContent = `在庫データ ${data.generated} 時点`;
-  document.getElementById('sources').innerHTML = `出典：<a href="https://gashapon.jp/shop/gplus.php" target="_blank" rel="noopener">ガシャポンどこ？</a>、<a href="https://gashapon.jp/schedule/" target="_blank" rel="noopener">ガシャポン 発売スケジュール</a>、<a href="https://www.takaratomy-arts.co.jp/items/gacha/calendar/" target="_blank" rel="noopener">タカラトミーアーツ ガチャ発売カレンダー</a>、<a href="https://www.capsulebase.jp/" target="_blank" rel="noopener">Capsule Base</a>`;
+  document.getElementById('sources').innerHTML = `出典：<a href="https://gashapon.jp/shop/gplus.php" target="_blank" rel="noopener">ガシャポンどこ？</a>、<a href="https://gashapon.jp/schedule/" target="_blank" rel="noopener">ガシャポン 発売スケジュール</a>、<a href="https://www.takaratomy-arts.co.jp/items/gacha/calendar/" target="_blank" rel="noopener">タカラトミーアーツ ガチャ発売カレンダー</a>、<a href="https://www.capsulebase.jp/" target="_blank" rel="noopener">Capsule Base</a>、<a href="https://toshin.jpn.com/shop/" target="_blank" rel="noopener">#C-pla 店舗一覧</a>`;
   const sg = document.getElementById('suggest');
   SUGGEST.forEach(w => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = w; b.onclick = () => setQ(state.q.trim() === w ? '' : w); sg.appendChild(b); });
   const ar = document.getElementById('areas');

@@ -5,13 +5,14 @@
   - ガシャポンどこ？（gashapon.jp）: 設置店と、各店のバンダイ商品の在庫（○/△）
   - ガシャポン公式 発売スケジュール（gashapon.jp/schedule）
   - タカラトミーアーツ ガチャ発売カレンダー
+  - #C-pla 公式の店舗一覧（toshin.jpn.com）: ガシャポンどこ？に未登録の店
 出力
   - site/data.json（ページが読むデータ）
   - snapshots/YYYYMMDD_HHMM.json（前回との差分で「新入荷」を出すための控え）
 
 使い方:  python build.py
 """
-import json, re, sys, time, html, math, datetime, glob, os, hashlib
+import json, re, sys, time, html, math, datetime, glob, os, hashlib, unicodedata
 import urllib.request, urllib.parse
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -223,6 +224,101 @@ def add_manual_shops(shops):
         }
 
 
+# ---------- #C-pla 公式の店舗一覧 ----------
+CPLA_AREA = 'https://toshin.jpn.com/area/' + urllib.parse.quote('大阪') + '/'
+
+
+def page_text(t):
+    t = re.sub(r'(?s)<(script|style|noscript)\b.*?</\1>', ' ', t)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t)))
+
+
+def fetch_cpla_list():
+    """公式一覧（大阪）の {店舗ページURL: 店名}。全ページ読めなければ例外にする"""
+    found = {}
+    for p in range(1, 21):
+        t = get(CPLA_AREA + (f'page/{p}/' if p > 1 else ''))
+        cards = re.findall(r'(?s)<a class="shop-item__inner" href="([^"]+)">.*?<div class="shop-item__title">(.*?)</div>', t)
+        if not cards:
+            raise ValueError(f'{p}ページ目に店舗が見つからない')
+        found.update({urllib.parse.unquote(u): text(n) for u, n in cards})
+        if f'/page/{p + 1}/' not in t:
+            return found
+        time.sleep(0.3)
+    raise ValueError('ページ数が多すぎる')
+
+
+def fetch_cpla_detail(url, old):
+    """店舗ページから住所と営業時間を読む。住所が前回と同じなら、位置は控えのものを使う"""
+    t = page_text(get(urllib.parse.quote(url, safe=':/%')))
+    m = re.search(r'〒\s*[\d-]+\s*(.+?)\s*(?:営業時間|TEL|設置ボックス)', t)
+    if not m:
+        raise ValueError('住所を読み取れない')
+    h = re.search(r'営業時間\s*(.{1,80}?)\s*(?:TEL|設置ボックス|高額紙幣)', t)
+    addr = m.group(1) if m.group(1).startswith('大阪府') else '大阪府' + m.group(1)   # 府名を省いた店がある
+    info = {'address': addr, 'hours': h.group(1) if h else ''}
+    if old and old['address'] == info['address']:
+        return dict(old, **info)
+    hit = json.loads(get('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + urllib.parse.quote(info['address'].split(' ')[0])))
+    if not hit or not hit[0]['properties']['title'].startswith('大阪府'):
+        raise ValueError('住所から位置を出せない: ' + info['address'])
+    lng, lat = hit[0]['geometry']['coordinates']
+    return dict(info, lat=round(lat, 6), lng=round(lng, 6), approx='番' not in hit[0]['properties']['title'])
+
+
+def area_of(address, pos):
+    for area_id, _, city in AREAS:
+        if city in address and (area_id != 'umeda' or dist_m(UMEDA, pos) <= UMEDA_RADIUS_M):
+            return area_id
+    return ''
+
+
+def add_cpla_shops(shops):
+    """公式一覧にあってガシャポンどこ？にない #C-pla を、在庫なしの店として追加する。
+    読み取った内容は state/cpla.json に控え、公式サイトが読めない日は控えで表示を続ける"""
+    path = os.path.join(BASE, 'state', 'cpla.json')
+    cache = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    try:
+        listed = fetch_cpla_list()
+        if len(listed) < len(cache) / 2:
+            raise ValueError(f'店舗が急に減った（{len(cache)}→{len(listed)}）')
+        cache = {u: c for u, c in cache.items() if u in listed}   # 一覧から消えた店は閉店とみなして外す
+        for u, name in listed.items():
+            old = cache.get(u)
+            if old and not area_of(old['address'], (old['lat'], old['lng'])):
+                continue   # 対象エリア外と分かっている店は読み直さない
+            try:
+                cache[u] = dict(fetch_cpla_detail(u, old), name=name)
+                if not old:
+                    print('  #C-pla公式一覧の新しい店:', name, cache[u]['address'])
+            except Exception as e:
+                print('  #C-pla店舗ページの読み取りに失敗:', name, e)
+            time.sleep(0.3)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(cache, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        print('#C-pla公式一覧の取得に失敗。前回の控えを使う:', e)
+
+    # 店名のゆれ（#C-pla の有無、末尾の「店」など）をそろえて、ガシャポンどこ？と同じ店を除く
+    def norm(x):
+        return re.sub(r'c-pla|[\s#・]|店$', '', unicodedata.normalize('NFKC', x).lower())
+    known = {norm(s['name']) for s in shops.values() if s['chain'] == '#C-pla'}
+    for u, c in cache.items():
+        area = area_of(c['address'], (c['lat'], c['lng']))
+        if not area or norm(c['name']) in known:
+            continue
+        name = c['name'] if 'pla' in c['name'].lower() else '#C-pla ' + c['name']
+        sid = 'M' + hashlib.md5(name.encode('utf-8')).hexdigest()[:8]
+        shops[sid] = {
+            'id': sid, 'name': name, 'note': c.get('note', ''), 'chain': '#C-pla', 'area': area,
+            'address': c['address'], 'tel': '', 'lat': c['lat'], 'lng': c['lng'], 'approx': c['approx'],
+            'hours': c['hours'], 'url': '', 'srcUrl': urllib.parse.quote(u, safe=':/%'),
+            'updated': '', 'items': [], 'source': 'manual', 'kind': '専門店',
+        }
+        print('  #C-pla公式一覧から追加:', name)
+
+
 def main():
     print('店舗を取得中…')
     shops = fetch_shops()
@@ -239,6 +335,7 @@ def main():
         s['kind'] = '量販店' if s['chain'] == 'ニトリ' else '専門店'
         print(f"  {s['name']}: {len(items)}件")
         time.sleep(0.4)
+    add_cpla_shops(shops)
     add_manual_shops(shops)
 
     # 新入荷：過去のどのスナップショットにもなかった「店×商品」だけを新入荷とする。
